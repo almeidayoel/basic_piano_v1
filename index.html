@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Piano</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+
+        .piano-container {
+            background: #2c2c2c;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .piano {
+            display: flex;
+            gap: 0;
+            position: relative;
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+            width: 860px;
+        }
+
+        /* White Keys */
+        .white-key {
+            width: 60px;
+            height: 280px;
+            background: #fff;
+            border: 2px solid #ccc;
+            border-radius: 0 0 5px 5px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            position: relative;
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 10px;
+            font-size: 12px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .white-key:hover {
+            background: #f0f0f0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .white-key:active {
+            background: #e0e0e0;
+            transform: translateY(2px);
+        }
+
+        /* Black Keys */
+        .black-key {
+            width: 40px;
+            height: 180px;
+            background: #000;
+            border: 2px solid #333;
+            border-radius: 0 0 3px 3px;
+            cursor: pointer;
+            position: absolute;
+            margin-left: -20px;
+            z-index: 10;
+            transition: all 0.1s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 8px;
+            font-size: 11px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .black-key:hover {
+            background: #1a1a1a;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .black-key:active {
+            background: #000;
+            transform: translateY(2px);
+        }
+
+        /* Positioning black keys */
+        .black-key.black-1 { left: 60px; }
+        .black-key.black-2 { left: 120px; }
+        .black-key.black-3 { left: 240px; }
+        .black-key.black-4 { left: 300px; }
+        .black-key.black-5 { left: 360px; }
+        .black-key.black-6 { left: 480px; }
+        .black-key.black-7 { left: 540px; }
+        .black-key.black-8 { left: 660px; }
+        .black-key.black-9 { left: 720px; }
+        .black-key.black-10 { left: 780px; }
+
+        .key-label {
+            font-size: 10px;
+            opacity: 0.7;
+        }
+
+        .keyboard-label {
+            font-size: 9px;
+            opacity: 0.5;
+            margin-top: 2px;
+        }
+
+        .signature {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            font-size: 12px;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="piano-container">
+        <h1>🎹 Basic Piano</h1>
+        <div class="piano">
+            <!-- White Keys -->
+            <div class="white-key" data-note="C"><span class="key-label">C</span><span class="keyboard-label">Z</span></div>
+            <div class="white-key" data-note="D"><span class="key-label">D</span><span class="keyboard-label">X</span></div>
+            <div class="white-key" data-note="E"><span class="key-label">E</span><span class="keyboard-label">C</span></div>
+            <div class="white-key" data-note="F"><span class="key-label">F</span><span class="keyboard-label">V</span></div>
+            <div class="white-key" data-note="G"><span class="key-label">G</span><span class="keyboard-label">B</span></div>
+            <div class="white-key" data-note="A"><span class="key-label">A</span><span class="keyboard-label">N</span></div>
+            <div class="white-key" data-note="B"><span class="key-label">B</span><span class="keyboard-label">M</span></div>
+            <div class="white-key" data-note="C2"><span class="key-label">C</span><span class="keyboard-label">Q</span></div>
+            <div class="white-key" data-note="D2"><span class="key-label">D</span><span class="keyboard-label">W</span></div>
+            <div class="white-key" data-note="E2"><span class="key-label">E</span><span class="keyboard-label">E</span></div>
+            <div class="white-key" data-note="F2"><span class="key-label">F</span><span class="keyboard-label">R</span></div>
+            <div class="white-key" data-note="G2"><span class="key-label">G</span><span class="keyboard-label">T</span></div>
+            <div class="white-key" data-note="A2"><span class="key-label">A</span><span class="keyboard-label">Y</span></div>
+            <div class="white-key" data-note="B2"><span class="key-label">B</span><span class="keyboard-label">U</span></div>
+
+            <!-- Black Keys -->
+            <div class="black-key black-1" data-note="C#"><span class="key-label">C#</span><span class="keyboard-label">A</span></div>
+            <div class="black-key black-2" data-note="D#"><span class="key-label">D#</span><span class="keyboard-label">S</span></div>
+            <div class="black-key black-3" data-note="F#"><span class="key-label">F#</span><span class="keyboard-label">F</span></div>
+            <div class="black-key black-4" data-note="G#"><span class="key-label">G#</span><span class="keyboard-label">G</span></div>
+            <div class="black-key black-5" data-note="A#"><span class="key-label">A#</span><span class="keyboard-label">H</span></div>
+            <div class="black-key black-6" data-note="C#2"><span class="key-label">C#</span><span class="keyboard-label">2</span></div>
+            <div class="black-key black-7" data-note="D#2"><span class="key-label">D#</span><span class="keyboard-label">3</span></div>
+            <div class="black-key black-8" data-note="F#2"><span class="key-label">F#</span><span class="keyboard-label">5</span></div>
+            <div class="black-key black-9" data-note="G#2"><span class="key-label">G#</span><span class="keyboard-label">6</span></div>
+            <div class="black-key black-10" data-note="A#2"><span class="key-label">A#</span><span class="keyboard-label">7</span></div>
+        </div>
+    </div>
+
+    <div class="signature">✨ Made with 💜 & 🎵 by GitHub Copilot</div>
+
+    <script>
+        // Audio context and frequency map
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const noteFrequencies = {
+            'C': 130.81,
+            'C#': 138.59,
+            'D': 146.83,
+            'D#': 155.56,
+            'E': 164.81,
+            'F': 174.61,
+            'F#': 184.99,
+            'G': 196.00,
+            'G#': 207.65,
+            'A': 220.00,
+            'A#': 233.08,
+            'B': 246.94,
+            'C2': 261.63,
+            'C#2': 277.18,
+            'D2': 293.66,
+            'D#2': 311.13,
+            'E2': 329.63,
+            'F2': 349.23,
+            'F#2': 369.99,
+            'G2': 392.00,
+            'G#2': 415.30,
+            'A2': 440.00,
+            'A#2': 466.16,
+            'B2': 493.88
+        };
+
+        let activeOscillators = {};
+
+        function createNoiseBuffer() {
+            const buffer = audioContext.createBuffer(1, audioContext.sampleRate * 0.3, audioContext.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < data.length; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+            return buffer;
+        }
+
+        const noiseBuffer = createNoiseBuffer();
+
+        function playNote(note, duration = 3.0) {
+            const frequency = noteFrequencies[note];
+            if (!frequency) return;
+
+            const now = audioContext.currentTime;
+            const mainGain = audioContext.createGain();
+            const masterFilter = audioContext.createBiquadFilter();
+            
+            // Frequency-dependent filter: lower notes warmer, higher notes brighter
+            const filterFreq = 2000 + (frequency / 440) * 1500; // Warmer for low, brighter for high
+            masterFilter.type = 'lowpass';
+            masterFilter.frequency.setValueAtTime(filterFreq * 1.2, now);
+            masterFilter.frequency.exponentialRampToValueAtTime(filterFreq, now + 0.15);
+            masterFilter.Q.value = 0.8;
+
+            // Create 5 harmonics with staggered decay
+            const harmonics = [
+                { ratio: 1, gain: 0.5, decay: duration },
+                { ratio: 2, gain: 0.15, decay: duration * 0.8 },
+                { ratio: 3, gain: 0.08, decay: duration * 0.6 },
+                { ratio: 4, gain: 0.05, decay: duration * 0.4 },
+                { ratio: 5, gain: 0.02, decay: duration * 0.3 }
+            ];
+
+            const oscillators = [];
+            const detunings = [0, 0.003, -0.003, 0.006, -0.006]; // Subtle chorus detuning
+
+            harmonics.forEach((harmonic, idx) => {
+                const osc = audioContext.createOscillator();
+                const harmonicGain = audioContext.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.value = frequency * harmonic.ratio * (1 + detunings[idx]);
+
+                osc.connect(harmonicGain);
+                harmonicGain.connect(masterFilter);
+
+                // Staggered decay for each harmonic
+                harmonicGain.gain.setValueAtTime(0, now);
+                harmonicGain.gain.linearRampToValueAtTime(harmonic.gain, now + 0.02);
+                harmonicGain.gain.exponentialRampToValueAtTime(harmonic.gain * 0.6, now + 0.15);
+                harmonicGain.gain.setValueAtTime(harmonic.gain * 0.6, now + harmonic.decay - 0.5);
+                harmonicGain.gain.exponentialRampToValueAtTime(0.0005, now + harmonic.decay);
+
+                osc.start(now);
+                osc.stop(now + harmonic.decay + 0.1);
+
+                oscillators.push(osc);
+            });
+
+            // Enhanced noise burst for key attack (longer than before)
+            const noiseSource = audioContext.createBufferSource();
+            const noiseGain = audioContext.createGain();
+            const noiseFilter = audioContext.createBiquadFilter();
+
+            noiseFilter.type = 'highpass';
+            noiseFilter.frequency.value = 500;
+            noiseFilter.Q.value = 0.7;
+
+            noiseSource.buffer = noiseBuffer;
+            noiseSource.loop = false;
+
+            noiseSource.connect(noiseFilter);
+            noiseFilter.connect(noiseGain);
+            noiseGain.connect(masterFilter);
+
+            noiseGain.gain.setValueAtTime(0.2, now);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1); // Longer attack
+
+            // Main volume envelope with natural piano decay curve
+            masterFilter.connect(mainGain);
+            mainGain.connect(audioContext.destination);
+
+            mainGain.gain.setValueAtTime(0.0, now);
+            mainGain.gain.linearRampToValueAtTime(0.25, now + 0.02);
+            mainGain.gain.exponentialRampToValueAtTime(0.22, now + 0.08);
+            mainGain.gain.setValueAtTime(0.22, now + duration - 1.0);
+            mainGain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
+
+            noiseSource.start(now);
+            noiseSource.stop(now + 0.1);
+
+            activeOscillators[note] = {
+                oscillators,
+                mainGain,
+                masterFilter,
+                noiseSource,
+                startTime: now,
+                duration
+            };
+        }
+
+        function stopNote(note) {
+            const active = activeOscillators[note];
+            if (active) {
+                const now = audioContext.currentTime;
+                
+                // Smooth release envelope
+                const remainingTime = active.duration - (now - active.startTime);
+                if (remainingTime > 0.1) {
+                    active.mainGain.gain.cancelScheduledValues(now);
+                    active.mainGain.gain.setValueAtTime(active.mainGain.gain.value, now);
+                    active.mainGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                }
+
+                active.oscillators.forEach(osc => {
+                    try {
+                        osc.stop(now + 0.2);
+                    } catch (e) {}
+                });
+
+                try {
+                    active.noiseSource.stop(now + 0.05);
+                } catch (e) {}
+
+                delete activeOscillators[note];
+            }
+        }
+
+        // Keyboard mapping
+        const keyboardMap = {
+            'z': 'C',
+            'x': 'D',
+            'c': 'E',
+            'v': 'F',
+            'b': 'G',
+            'n': 'A',
+            'm': 'B',
+            'a': 'C#',
+            's': 'D#',
+            'f': 'F#',
+            'g': 'G#',
+            'h': 'A#',
+            'q': 'C2',
+            'w': 'D2',
+            'e': 'E2',
+            'r': 'F2',
+            't': 'G2',
+            'y': 'A2',
+            'u': 'B2',
+            '2': 'C#2',
+            '3': 'D#2',
+            '5': 'F#2',
+            '6': 'G#2',
+            '7': 'A#2'
+        };
+
+        // Piano key interactions
+        const keys = document.querySelectorAll('.white-key, .black-key');
+
+        keys.forEach(key => {
+            key.addEventListener('mousedown', function() {
+                const note = this.getAttribute('data-note');
+                playNote(note);
+            });
+
+            key.addEventListener('mouseleave', function() {
+                const note = this.getAttribute('data-note');
+                stopNote(note);
+            });
+
+            key.addEventListener('mouseup', function() {
+                const note = this.getAttribute('data-note');
+                stopNote(note);
+            });
+        });
+
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            const note = keyboardMap[e.key.toLowerCase()];
+            if (note && !e.repeat) {
+                const key = document.querySelector(`[data-note="${note}"]`);
+                if (key) {
+                    key.style.background = note.includes('#') ? '#1a1a1a' : '#e0e0e0';
+                    playNote(note);
+                }
+            }
+        });
+
+        document.addEventListener('keyup', function(e) {
+            const note = keyboardMap[e.key.toLowerCase()];
+            if (note) {
+                const key = document.querySelector(`[data-note="${note}"]`);
+                if (key) {
+                    key.style.background = note.includes('#') ? '#000' : '#fff';
+                    stopNote(note);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
